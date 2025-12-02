@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:alpine
+    container_name: funder_redis
+    ports:
+      # Expose Redis port to host for potential debugging (optional)
+      - "6379:6379"
+    networks:
+      - funder_network
+
+  worker:
+    build:
+      context: ./docker_GPTResearcher
+      # Dockerfile name is assumed to be 'Dockerfile' within the context
+    # Container name will be auto-generated to avoid conflicts
+    env_file:
+      - ./docker_GPTResearcher/.env
+    environment:
+      # Override or add environment variables if needed
+      REDIS_HOST: redis # Service name defined in this compose file
+      REDIS_PORT: 6379
+      # PYTHONUNBUFFERED: 1 # Often useful for seeing logs immediately
+    volumes:
+      # Mount the SQLite file so the worker can read/write to it
+      - ./rag_data.sqlite:/app/rag_data.sqlite
+      # Ensure the script directory is mounted
+      - ./docker_GPTResearcher:/app
+    depends_on:
+      - redis
+    networks:
+      - funder_network
+    deploy:
+      replicas: 3 # Run 3 instances of the worker service
+
+networks:
+  funder_network:
+    driver: bridge

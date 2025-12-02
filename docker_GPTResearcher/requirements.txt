@@ -1,0 +1,14 @@
+openai
+tiktoken
+requests
+beautifulsoup4
+lxml
+markdownify
+python-dotenv
+gpt-researcher
+google-generativeai
+pydantic
+markdown
+langchain-community
+redis
+pandas

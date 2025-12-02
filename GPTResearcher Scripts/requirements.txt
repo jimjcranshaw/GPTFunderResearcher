@@ -1,0 +1,11 @@
+openai
+openai
+tiktoken
+requests
+beautifulsoup4
+lxml
+markdownify
+python-dotenv
+supabase==2.0.0
+
+gpt-researcher

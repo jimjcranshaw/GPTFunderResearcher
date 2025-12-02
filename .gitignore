@@ -1,0 +1,48 @@
+# Environment variables
+.env
+*.env
+docker_GPTResearcher/.env
+docker_updater/.env
+
+# Logs
+*.log
+funder_research_integrated.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# SQLite databases (optional - uncomment if you don't want to commit the database)
+# *.sqlite
+# *.sqlite3
+# *.db
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exports
+exports/*.csv
+temp_export/
+
+# Temporary files
+my-docs/
+outputs/
+temp/
+
